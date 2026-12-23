@@ -65,11 +65,12 @@ function crearNivel() {
   return {
     solidos, enemigos, objetos,
     controles: [{ x: 4880, activo: false }, { x: 8580, activo: false }],
-    carteles: [
-      { x: 170, l: ['← →  caminar', 'Espacio  saltar'] },
-      { x: 960, l: ['X  golpear', 'o caeles encima'] },
-      { x: 1750, l: ['C  o  ↓  rodar', 'por debajo de la roca'] },
-      { x: 3680, l: ['F  tocar la flauta', 'calma al torbellino;', 'después golpealo'] },
+    carteles: [ // l: texto con teclado; t: texto con botones táctiles
+      { x: 170, l: ['← →  caminar', 'Espacio  saltar'], t: ['◀ ▶  caminar', 'Saltar: subir'] },
+      { x: 960, l: ['X  golpear', 'o caeles encima'], t: ['Golpe: pegar', 'o caeles encima'] },
+      { x: 1750, l: ['C  o  ↓  rodar', 'por debajo de la roca'], t: ['Rodar: pasar', 'por debajo de la roca'] },
+      { x: 3680, l: ['F  tocar la flauta', 'calma al torbellino;', 'después golpealo'],
+        t: ['La flauta calma', 'al torbellino;', 'después golpealo'] },
       { x: 6240, l: ['Aghasura: rodá hacia', 'su boca abierta'] },
       { x: 7960, l: ['Kaliya envenenó el río.', 'Bailá sobre la cabeza', 'que brilla'] },
     ],

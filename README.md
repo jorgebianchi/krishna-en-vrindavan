@@ -60,6 +60,17 @@ El mejor tiempo se guarda en cada navegador, así que no pasa de una computadora
 | P o Esc | Pausa |
 | M | Sonido |
 
+### En el celular
+
+Los botones aparecen solos en pantallas táctiles. Conviene jugar con el celular en horizontal. Para probarlo desde la compu, con los dos aparatos en la misma red wifi:
+
+```bash
+python3 -m http.server 8000
+ipconfig getifaddr en0            # en la Mac: muestra la IP de la compu
+```
+
+En el celular, abrir `http://LA-IP:8000`. Al terminar, cortar el servidor con Ctrl+C.
+
 ## Cómo se vence a cada uno
 
 | Demonio | Cómo |
@@ -80,6 +91,7 @@ Cada vida aguanta 3 golpes. Los potes de manteca dan una vida extra cada 30, y l
 | `js/nivel.js` | Escenario: plataformas, enemigos, objetos y carteles |
 | `js/juego.js` | Física, jugador, enemigos y bucle principal |
 | `js/dibujo.js` | Gráficos, indicadores y pantallas |
+| `js/tactil.js` | Botones táctiles: cada uno simula una tecla |
 | `js/audio.js` | Música y efectos sintetizados |
 
 ### Qué tocar para ajustar el juego
@@ -96,10 +108,9 @@ Cada vida aguanta 3 golpes. Los potes de manteca dan una vida extra cada 30, y l
 
 ## Estado
 
-Primera versión completa: un nivel con jefe final, para teclado.
+Primera versión completa: un nivel con jefe final, para teclado y celular.
 
 Ideas para seguir:
 
-- [ ] Controles táctiles para celular
 - [ ] Más niveles
 - [ ] Más música

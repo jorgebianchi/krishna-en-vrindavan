@@ -364,13 +364,16 @@ addEventListener('keydown', e => {
   if (!e.repeat) { teclas.add(e.code); pulsadas.add(e.code); }
 });
 addEventListener('keyup', e => teclas.delete(e.code));
-addEventListener('blur', () => { teclas.clear(); if (estado === 'jugando') estado = 'pausa'; });
+function perderFoco() { teclas.clear(); if (estado === 'jugando') estado = 'pausa'; }
+addEventListener('blur', perderFoco);
+document.addEventListener('visibilitychange', () => { if (document.hidden) perderFoco(); });
 
 reiniciar();
 let ultimo = performance.now(), resto = 0;
 function cuadro(ahora) {
   resto += Math.min(100, ahora - ultimo); ultimo = ahora;
   while (resto >= 1000 / 60) { paso(); pulsadas.clear(); resto -= 1000 / 60; }
+  Tactil.actualizar();
   dibujar();
   requestAnimationFrame(cuadro);
 }

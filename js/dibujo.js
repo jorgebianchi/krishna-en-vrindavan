@@ -109,7 +109,8 @@ function solido(s) {
     linea('#6e5a78', 4, [s.x + 40, s.y + 60], [s.x + 60, s.y + 85], [s.x + 52, s.y + 112]);
   }
 }
-function cartel({ x, l }) {
+function cartel({ x, l, t }) {
+  if (Tactil.activo && t) l = t;
   if (!visible(x - 110, 220)) return;
   const h = l.length * 23 + 18, y = SUELO - 100 - h;
   linea('#7b4a35', 7, [x, SUELO], [x, y + 10]);
@@ -291,7 +292,7 @@ function hud() {
   texto(mmss(tiempo / 60), 330, 33, 15, '#e6d9f5', 'right', 'normal');
   texto('Flauta', 26, 59, 13, '#e6d9f5', 'left', 'normal');
   caja(74, 54, 256, 9, 4, '#4a3a66'); if (p.energia > 2) caja(74, 54, 2.56 * p.energia, 9, 4, p.energia >= COSTO_FLAUTA ? '#38c6a8' : '#9b86c9');
-  if (Sonido.mudo) texto('Sin sonido (M)', ANCHO - 20, 28, 14, '#fff', 'right');
+  if (Sonido.mudo) texto(Tactil.activo ? 'Sin sonido' : 'Sin sonido (M)', ANCHO - (Tactil.activo ? 150 : 20), 28, 14, '#fff', 'right');
   if (kaliya.activo) {
     caja(ANCHO / 2 - 110, 84, 220, 44, 12, '#1d1430aa'); texto('Kaliya', ANCHO / 2, 97, 15);
     for (let i = 0; i < kaliya.max; i++) circ(ANCHO / 2 - 77 + i * 22, 115, 6, i < kaliya.vida ? '#ffcf4a' : '#5b4a78');
@@ -303,17 +304,21 @@ function panel(titulo, lineas, pie) {
   caja(ANCHO / 2 - 270, y, 540, h, 20, '#2b1d47f2');
   texto(titulo, ANCHO / 2, y + 48, 34, '#ffcf4a');
   lineas.forEach((l, i) => texto(l, ANCHO / 2, y + 98 + i * 30, 18, '#fff', 'center', 'normal'));
-  texto(pie, ANCHO / 2, y + h - 30, 17, '#8fe0cd');
+  texto(Tactil.activo ? pie.replace(/^(Enter|P)/, 'Tocá') : pie, ANCHO / 2, y + h - 30, 17, '#8fe0cd');
 }
+const TACTIL_AYUDA = {
+  'Caminar': ['◀ ▶', 'Caminar'], 'Saltar': ['Saltar', 'Mantené para subir más'], 'Golpear': ['Golpe', 'Pegar'],
+  'Rodar': ['Rodar', 'Esquivar'], 'Tocar la flauta': ['Flauta', 'Calmar demonios'], 'Pausa / sonido': ['II  /  ♪', 'Pausa / sonido'],
+};
 function titulo() {
   g.fillStyle = '#1d143055'; g.fillRect(0, 0, ANCHO, ALTO);
   texto('Krishna en Vrindavan', ANCHO / 2 + 3, 113, 58, '#4a2458'); texto('Krishna en Vrindavan', ANCHO / 2, 110, 58, '#fff3cf');
   texto('Kaliya envenenó el río Yamuna. Llegá hasta él y devolvele la calma.', ANCHO / 2, 164, 19, '#fff', 'center', 'normal');
   caja(ANCHO / 2 - 250, 200, 500, 172, 18, '#1d1430cc');
-  [['← →', 'Caminar'], ['Espacio', 'Saltar'], ['X', 'Golpear'], ['C  o  ↓', 'Rodar'], ['F', 'Tocar la flauta'], ['P  /  M', 'Pausa / sonido']].forEach(([k, d], i) => {
+  [['← →', 'Caminar'], ['Espacio', 'Saltar'], ['X', 'Golpear'], ['C  o  ↓', 'Rodar'], ['F', 'Tocar la flauta'], ['P  /  M', 'Pausa / sonido']].map(f => Tactil.activo ? TACTIL_AYUDA[f[1]] : f).forEach(([k, d], i) => {
     texto(k, ANCHO / 2 - 40, 222 + i * 26, 17, '#ffcf4a', 'right'); texto(d, ANCHO / 2 + 0, 222 + i * 26, 17, '#fff', 'left', 'normal');
   });
-  texto('Enter para empezar', ANCHO / 2, 408, 23, '#fff3cf');
+  texto(Tactil.activo ? 'Tocá para empezar' : 'Enter para empezar', ANCHO / 2, 408, 23, '#fff3cf');
   if (record) texto(`Mejor tiempo ${mmss(record)}`, ANCHO / 2, 438, 16, '#fff', 'center', 'normal');
 }
 

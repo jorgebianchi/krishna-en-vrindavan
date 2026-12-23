@@ -2,19 +2,49 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d1430">
 <title>Krishna en Vrindavan</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1d1430; overflow: hidden; }
   body { display: grid; place-items: center; }
-  canvas { display: block; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; }
+  canvas { display: block; width: min(100vw, 177.78vh); width: min(100vw, 177.78dvh); aspect-ratio: 16 / 9; }
+
+  #tactil { display: none; }
+  .con-tactil { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+  .con-tactil #tactil { display: block; }
+  #tactil button, #cruz { position: fixed; touch-action: none; visibility: hidden; -webkit-tap-highlight-color: transparent; }
+  .jugando #tactil button, .jugando #cruz { visibility: visible; }
+  #tactil button, #cruz span {
+    padding: 0; border: 2px solid #fff6; border-radius: 50%; background: #1d1430a0; color: #fff;
+    font: bold 13px "Trebuchet MS", "Segoe UI", sans-serif;
+  }
+  #tactil button.apretado, #cruz[data-lado=izq] span:first-child, #cruz[data-lado=der] span:last-child { background: #ffcf4ad0; color: #1d1430; }
+  #cruz { left: calc(12px + env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; gap: 8px; }
+  #cruz span { width: 68px; height: 68px; box-sizing: border-box; display: grid; place-items: center; font-size: 26px; }
+  #tactil .accion { width: 62px; height: 62px; right: calc(var(--x) + env(safe-area-inset-right)); bottom: calc(var(--y) + env(safe-area-inset-bottom)); }
+  #tactil .grande { width: 78px; height: 78px; font-size: 15px; }
+  #tactil .chico { width: 44px; height: 44px; top: calc(10px + env(safe-area-inset-top)); right: calc(var(--x) + env(safe-area-inset-right)); font-size: 16px; }
+  #girar { display: none; position: fixed; inset: auto 0 calc(200px + env(safe-area-inset-bottom)); text-align: center; color: #e6d9f5; font: 15px "Trebuchet MS", "Segoe UI", sans-serif; }
+  @media (orientation: portrait) { .con-tactil #girar { display: block; } }
 </style>
 </head>
 <body>
 <canvas id="lienzo" aria-label="Krishna en Vrindavan, juego de plataformas con teclado"></canvas>
+<div id="tactil">
+  <div id="cruz" role="group" aria-label="Caminar"><span>◀</span><span>▶</span></div>
+  <button class="accion grande" data-tecla="Space" style="--x:12px;--y:14px">Saltar</button>
+  <button class="accion" data-tecla="KeyX" style="--x:100px;--y:14px">Golpe</button>
+  <button class="accion" data-tecla="KeyC" style="--x:84px;--y:86px">Rodar</button>
+  <button class="accion" data-tecla="KeyF" style="--x:12px;--y:104px">Flauta</button>
+  <button class="chico" data-tecla="KeyP" style="--x:12px" aria-label="Pausa">II</button>
+  <button class="chico" data-tecla="KeyM" style="--x:64px" aria-label="Sonido">♪</button>
+  <p id="girar">Girá el celular para verlo más grande</p>
+</div>
 <script src="js/audio.js"></script>
 <script src="js/nivel.js"></script>
 <script src="js/dibujo.js"></script>
+<script src="js/tactil.js"></script>
 <script src="js/juego.js"></script>
 </body>
 </html>
