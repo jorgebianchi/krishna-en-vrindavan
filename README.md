@@ -1,21 +1,105 @@
 # Krishna en Vrindavan
 
-Juego de plataformas para el navegador, hecho con HTML, Canvas y JavaScript puro. Sin backend ni dependencias.
+Juego de plataformas para el navegador, hecho con HTML, Canvas y JavaScript puro. No tiene backend ni dependencias, y no hay nada que compilar.
 
-**Para jugar:** abrir `index.html` en el navegador.
+Krishna cruza el bosque de Vrindavan enfrentando demonios hasta llegar al río Yamuna, donde Kaliya envenenó el agua.
+
+## Seguir en la Mac
+
+### La primera vez
+
+1. Aceptar la [invitación al repo](https://github.com/jorgebianchi/krishna-en-vrindavan/invitations) con la cuenta de GitHub que se va a usar en la Mac.
+2. Instalar GitHub CLI y Git. Con [Homebrew](https://brew.sh):
+
+   ```bash
+   brew install gh git
+   ```
+
+3. Iniciar sesión, eligiendo HTTPS y aceptando que `gh` configure Git:
+
+   ```bash
+   gh auth login
+   ```
+
+4. Clonar y abrir el juego:
+
+   ```bash
+   gh repo clone jorgebianchi/krishna-en-vrindavan
+   cd krishna-en-vrindavan
+   open index.html
+   ```
+
+5. Si Git nunca se usó en esa Mac, configurar el nombre y el email de los commits:
+
+   ```bash
+   git config user.name "Tu nombre"
+   git config user.email "tu-email"
+   ```
+
+### Cada vez
+
+```bash
+git pull                          # antes de empezar: traer lo último
+open index.html                   # jugar; tras cada cambio, recargar con Cmd+R
+git add -A
+git commit -m "Qué cambió"
+git push                          # al terminar: subirlo para la otra compu
+```
+
+El mejor tiempo se guarda en cada navegador, así que no pasa de una computadora a la otra.
+
+## Controles
 
 | Tecla | Acción |
 |---|---|
-| ← → | Caminar |
-| Espacio | Saltar |
+| ← → o A D | Caminar |
+| Espacio, ↑ o W | Saltar (mantener para saltar más alto) |
 | X | Golpear |
-| C o ↓ | Rodar |
-| F | Tocar la flauta |
-| P / M | Pausa / sonido |
+| C, ↓ o S | Rodar: esquiva y pasa por huecos bajos |
+| F | Tocar la flauta: calma a los demonios cercanos |
+| P o Esc | Pausa |
+| M | Sonido |
+
+## Cómo se vence a cada uno
+
+| Demonio | Cómo |
+|---|---|
+| Asura | Un golpe, o caerle encima |
+| Trinavarta, el torbellino | Calmarlo con la flauta y después golpearlo |
+| Bakasura, la grulla | Esquivar la picada; dos golpes o pisotones |
+| Aghasura, la serpiente | Rodar hacia su boca abierta, o cuatro golpes |
+| Kaliya, el jefe final | Bailar sobre la cabeza que brilla, ocho veces |
+
+Cada vida aguanta 3 golpes. Los potes de manteca dan una vida extra cada 30, y las plumas recargan la flauta.
 
 ## Código
 
-- `js/nivel.js`: datos del escenario y de Kaliya
-- `js/juego.js`: física, enemigos y bucle principal
-- `js/dibujo.js`: gráficos e interfaz
-- `js/audio.js`: música y efectos sintetizados
+| Archivo | Contenido |
+|---|---|
+| `index.html` | Página y orden de carga |
+| `js/nivel.js` | Escenario: plataformas, enemigos, objetos y carteles |
+| `js/juego.js` | Física, jugador, enemigos y bucle principal |
+| `js/dibujo.js` | Gráficos, indicadores y pantallas |
+| `js/audio.js` | Música y efectos sintetizados |
+
+### Qué tocar para ajustar el juego
+
+| Para cambiar | Dónde |
+|---|---|
+| Velocidad, salto y gravedad | `VEL`, `SALTO` y `GRAVEDAD`, al inicio de `js/juego.js` (un `SALTO` más negativo salta más alto) |
+| Costo y alcance de la flauta | `COSTO_FLAUTA` y `RADIO_FLAUTA`, en el mismo lugar |
+| Potes para una vida extra | `POTES_VIDA`, en el mismo lugar |
+| Vidas y salud iniciales | `vidas` y `salud` en `reiniciar()`, `js/juego.js` |
+| Resistencia de Kaliya | `vida` y `max` en `crearKaliya()`, `js/nivel.js` (los dos iguales) |
+| Enemigos, plataformas y potes | `crearNivel()`, `js/nivel.js`: por ejemplo, `asura(800)` pone uno en x = 800 |
+| Melodía | `MELODIA`, en `js/audio.js` |
+
+## Estado
+
+Primera versión completa: un nivel con jefe final, para teclado.
+
+Ideas para seguir:
+
+- [ ] Controles táctiles para celular
+- [ ] Más niveles
+- [ ] Más música
